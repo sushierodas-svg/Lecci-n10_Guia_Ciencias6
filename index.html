@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las drogas y su consumo - 6° Primaria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .contenedor-presentacion {
+            width: 100%;
+            max-width: 900px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(36, 75, 90, 0.2);
+            overflow: hidden;
+        }
+
+        .diapositiva {
+            display: none;
+            padding: 60px 40px;
+            min-height: 600px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+            animation: fadeIn 0.5s ease-in;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .diapositiva.activa {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* PORTADA */
+        .portada {
+            text-align: center;
+            background: linear-gradient(135deg, #db6015 0%, #f7be00 100%);
+            color: #ffffff;
+        }
+
+        .portada h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .portada .subtitulo {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .emoji-grande {
+            font-size: 5em;
+            margin: 30px 0;
+        }
+
+        .portada .info-leccion {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-size: 1.1em;
+        }
+
+        /* OBJETIVOS */
+        .diapositiva-contenido {
+            text-align: left;
+            max-width: 700px;
+        }
+
+        .titulo-seccion {
+            color: #db6015;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            font-weight: bold;
+            border-bottom: 4px solid #f7be00;
+            padding-bottom: 15px;
+        }
+
+        .objetivo-item {
+            background: linear-gradient(90deg, rgba(219, 96, 21, 0.1), rgba(247, 190, 0, 0.1));
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #db6015;
+            border-radius: 8px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        /* CONOCIMIENTOS PREVIOS */
+        .pregunta-reflexiva {
+            background: #f0f8ff;
+            border: 2px solid #244b5a;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .icono-pregunta {
+            font-size: 2em;
+            margin-right: 10px;
+        }
+
+        /* PALABRAS CLAVE */
+        .palabra-clave-card {
+            background: linear-gradient(135deg, #db6015 0%, #993921 100%);
+            color: #ffffff;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .palabra-clave-card .termino {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #f7be00;
+        }
+
+        .palabra-clave-card .definicion {
+            font-size: 1em;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .contenido-texto {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin: 20px 0;
+            color: #333;
+        }
+
+        .bloque-contenido {
+            background: #ffffff;
+            border-left: 5px solid #244b5a;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .bloque-contenido h3 {
+            color: #244b5a;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        /* EXPLORACIÓN VISUAL */
+        .exploracion-visual {
+            text-align: center;
+            width: 100%;
+        }
+
+        .imagen-grande {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background: linear-gradient(135deg, #db6015 0%, #f7be00 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            margin: 30px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .elemento-interactivo {
+            background: #f7be00;
+            color: #244b5a;
+            padding: 15px 30px;
+            margin: 15px auto;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.05em;
+            border: 3px solid #db6015;
+            transition: all 0.3s ease;
+            max-width: 400px;
+        }
+
+        .elemento-interactivo:hover {
+            background: #db6015;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        /* ACTIVIDADES */
+        .actividad-contenedor {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .opcion-respuesta {
+            background: #ffffff;
+            border: 3px solid #244b5a;
+            padding: 20px;
+            margin: 12px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .opcion-respuesta:hover {
+            background: #f0f8ff;
+            border-color: #db6015;
+            transform: translateX(10px);
+        }
+
+        .opcion-respuesta.seleccionada {
+            background: #f7be00;
+            border-color: #db6015;
+        }
+
+        .retroalimentacion {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.05em;
+            line-height: 1.6;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .retroalimentacion.correcta {
+            background: rgba(0, 128, 0, 0.1);
+            border: 2px solid #00a000;
+            color: #006600;
+            display: block;
+        }
+
+        .retroalimentacion.incorrecta {
+            background: rgba(220, 20, 60, 0.1);
+            border: 2px solid #dc143c;
+            color: #8b0000;
+            display: block;
+        }
+
+        .boton-reintentar {
+            background: #db6015;
+            color: #ffffff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .boton-reintentar:hover {
+            background: #a84d0e;
+            transform: scale(1.05);
+        }
+
+        /* JUEGO EDUCATIVO */
+        .clasificacion-item {
+            background: #ffffff;
+            border: 3px solid #244b5a;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+            text-align: center;
+        }
+
+        .clasificacion-item:hover {
+            background: #f0f8ff;
+            border-color: #db6015;
+        }
+
+        .clasificacion-item.sano {
+            border-left: 8px solid #00a000;
+        }
+
+        .clasificacion-item.danino {
+            border-left: 8px solid #dc143c;
+        }
+
+        /* METACOGNICIÓN */
+        .espacio-reflexion {
+            background: linear-gradient(135deg, #f0f8ff, #ffffff);
+            border: 3px dashed #db6015;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #244b5a;
+            font-size: 1.1em;
+        }
+
+        /* CIERRE */
+        .mensaje-cierre {
+            text-align: center;
+            color: #244b5a;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin: 30px 0;
+        }
+
+        .sello-logro {
+            font-size: 6em;
+            margin: 30px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* NAVEGACIÓN */
+        .controles-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #244b5a;
+        }
+
+        .flecha {
+            font-size: 3em;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+            color: #f7be00;
+        }
+
+        .flecha:hover {
+            transform: scale(1.2);
+            color: #ffffff;
+        }
+
+        .flecha.deshabilitada {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .indicador-diapositiva {
+            color: #f7be00;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .diapositiva {
+                padding: 40px 25px;
+                min-height: auto;
+            }
+
+            .portada h1 {
+                font-size: 2em;
+            }
+
+            .portada .subtitulo {
+                font-size: 1.1em;
+            }
+
+            .emoji-grande {
+                font-size: 3.5em;
+            }
+
+            .titulo-seccion {
+                font-size: 1.8em;
+            }
+
+            .controles-navegacion {
+                padding: 15px 25px;
+            }
+
+            .flecha {
+                font-size: 2em;
+            }
+
+            .contenedor-presentacion {
+                border-radius: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+
+            .diapositiva {
+                padding: 30px 15px;
+                min-height: auto;
+            }
+
+            .portada h1 {
+                font-size: 1.5em;
+            }
+
+            .emoji-grande {
+                font-size: 2.5em;
+            }
+
+            .titulo-seccion {
+                font-size: 1.4em;
+            }
+
+            .objetivo-item {
+                padding: 15px;
+                font-size: 0.95em;
+            }
+
+            .palabra-clave-card {
+                padding: 15px;
+            }
+
+            .flecha {
+                font-size: 1.5em;
+            }
+
+            .controles-navegacion {
+                padding: 10px 15px;
+            }
+
+            .indicador-diapositiva {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-presentacion">
+        <!-- DIAPOSITIVA 1: PORTADA -->
+        <div class="diapositiva portada activa">
+            <h1>Las drogas y su consumo</h1>
+            <p class="subtitulo">Una guía para conocer y cuidar tu salud</p>
+            <div class="emoji-grande">🏥</div>
+            <div class="info-leccion">
+                <p><strong>Lección 10 - 6° Primaria</strong></p>
+                <p>Ciencias Naturales</p>
+            </div>
+            <p style="margin-top: 30px; font-size: 1.1em; color: #ffffff;">¡Vamos a aprender juntos sobre este tema importante!</p>
+        </div>
+
+        <!-- DIAPOSITIVA 2: OBJETIVOS -->
+        <div class="diapositiva">
+            <div class="diapositiva-contenido">
+                <h2 class="titulo-seccion">📚 Objetivos de aprendizaje</h2>
+                <div class="objetivo-item">
+                    <strong>1.</strong> Entender qué son las drogas y cómo afectan nuestro cuerpo
+                </div>
+                <div class="objetivo-item">
+                    <strong>2.</strong> Conocer la diferencia entre drogas legales e ilegales
+                </div>
+                <div class="objetivo-item">
+                    <strong>3.</strong> Desarrollar habilidades para tomar decisiones saludables
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 3: CONOCIMIENTOS PREVIOS -->
+        <div class="diapositiva">
+            <div class="diapositiva-contenido">
+                <h2 class="titulo-seccion">🤔 Antes de comenzar...</h2>
+                <div class="pregunta-reflexiva">
+                    <span class="icono-pregunta">❓</span>
+                    <strong>¿Has escuchado la palabra "drogas" antes? ¿Dónde?</strong>
+                </div>
+                <div class="pregunta-reflexiva">
+                    <span class="icono-pregunta">❓</span>
+                    <strong>¿Crees que todas las drogas son iguales?</strong>
+                </div>
+                <div class="pregunta-reflexiva">
+                    <span class="icono-pregunta">❓</span>
+                    <strong>¿Por qué es importante aprender sobre este tema?</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 4: PALABRAS CLAVE 1 -->
+        <div class="diapositiva">
+            <div class="diapositiva-contenido">
+                <h2 class="titulo-seccion">🔑 Palabras clave</h2>
+                <div class="palabra-clave-card">
+                    <div class="termino">Droga</div>
+                    <div class="definicion">Sustancia que cambia cómo funciona tu cuerpo o tu mente. Puede ser medicina o sustancia dañina.</div>
+                </div>
+                <div class="palabra-clave-card">
+                    <div class="termino">Dependencia</div>
+                    <div class="definicion">Cuando una persona necesita consumir algo constantemente porque su cuerpo lo reclama.</div>
+                </div>
+                <div class="palabra-clave-card">
+                    <div class="termino">Sustancia psicoactiva</div>
+                    <div class="definicion">Droga que afecta cómo piensan, sienten y actúan las personas.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 5: CONTENIDO PRINCIPAL 1 -->
+        <div class="diapositiva">
+            <div class="diapositiva-contenido">
+                <h2 class="titulo-seccion">💊 ¿Qué son las drogas?</h2>
+                <div class="bloque-contenido">
+                    <h3>Las drogas son sustancias químicas que cambian el funcionamiento del cuerpo o la mente.</h3>
+                    <p class="contenido-texto">Existen diferentes tipos de drogas:</p>
+                    <ul style="margin-left: 30px; margin-top: 15px; line-height: 1.8;">
+                        <li><strong>Medicinas:</strong> Drogas que usan los doctores para curarnos cuando estamos enfermos.</li>
+                        <li><strong>Drogas legales:</strong> Sustancias que la ley permite, como la cafeína en el café o refresco.</li>
+                        <li><strong>Drogas ilegales:</strong> Sustancias que la ley prohíbe porque son muy peligrosas.</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.05em; color: #244b5a;">
+                    <strong>Lo importante:</strong> No todas las drogas son iguales, pero todas pueden afectar nuestra salud si las usamos incorrectamente.
+                </p>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 6: CONTENIDO PRINCIPAL 2 -->
+        <div class="diapositiva">
+            <div class="diapositiva-contenido">
+                <h2 class="titulo-seccion">🧠 ¿Cómo afectan las drogas a nuestro cuerpo?</h2>
+                <div class="bloque-contenido">
+                    <h3>Las drogas viajan por nuestro sistema nervioso y cerebro:</h3>
+                    <div style="margin-top: 20px; line-height: 1.8;">
+                        <p><strong>🔴 Efectos inmediatos:</strong> Pueden cambiar cómo te sientes, cómo piensas o cómo actúas en el momento.</p>
+                        <p style="margin-top: 15px;"><strong>🟡 Efectos a largo plazo:</strong> Si las usas por mucho tiempo, pueden dañar tu cuerpo permanentemente.</p>
+                        <p style="margin-top: 15px;"><strong>🟢 Dependencia:</strong> Tu cuerpo puede acostumbrarse y pedir más de la sustancia.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; padding: 15px; background: #f0f8ff; border-radius: 8px; font-size: 1.05em;">
+                    <strong>Recuerda:</strong> Tu cuerpo está en desarrollo, así que las drogas pueden afectarte más que a los adultos.
+                </p>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 7: EXPLORACIÓN VISUAL -->
+        <div class="diapositiva exploracion-visual">
+            <h2 class="titulo-seccion" style="width: 100%; text-align: left;">🔍 Exploración visual</h2>
+            <div class="imagen-grande">
+                <span>🚭 ⚠️ 💊</span>
+            </div>
+            <p style="font-size: 1.1em; color: #244b5a; margin: 20px 0;">
+                Haz clic en los elementos para conocer más sobre los diferentes tipos de drogas
+            </p>
+            <div class="elemento-interactivo" onclick="mostrarInfo(this, 'Las medicinas son drogas que los doctores recomiendan para curarnos. Debemos tomarlas solo como nos indican.')">
+                💊 Medicinas
+            </div>
+            <div class="elemento-interactivo" onclick="mostrarInfo(this, 'Drogas como el café, té o chocolate contienen cafeína. Son legales pero pueden afectar el sueño.')">
+                ☕ Sustancias cotidianas
+            </div>
+            <div class="elemento-interactivo" onclick="mostrarInfo(this, 'Son muy peligrosas, dañan tu cuerpo y mente. Crean dependencia rápidamente. La ley las prohíbe para protegernos.')">
+                ⚠️ Drogas ilegales
+            </div>
+            <div id="info-explorador" style="margin-top: 25px; padding: 15px; background: #f7be00; border-radius: 10px; min-height: 50px; display: none; text-align: center; font-size: 1.05em; color: #244b5a; font-weight: bold;"></div>
+        </div>
+
+        <!-- DIAPOSITIVA 8: ACTIVIDAD DE COMPRENSIÓN -->
+        <div class="diapositiva">
+            <div class="actividad-contenedor">
+                <h2 class="titulo-seccion">✅ Actividad de comprensión</h2>
+                <p style="font-size: 1.1em; color: #244b5a; margin-bottom: 25px;">
+                    <strong>Pregunta:</strong> ¿Cuál es la diferencia principal entre una medicina y una droga ilegal?
+                </p>
+                <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'incorrecta', 'act8')">
+                    A) No hay diferencia, son lo mismo
+                </div>
+                <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'correcta', 'act8')">
+                    B) La medicina es recetada por un doctor y es segura en dosis correctas; la droga ilegal es peligrosa y dañina
+                </div>
+                <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'incorrecta', 'act8')">
+                    C) Las medicinas cuestan dinero y las drogas ilegales no
+                </div>
+                <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'incorrecta', 'act8')">
+                    D) Las medicinas son siempre inyecciones
+                </div>
+                <div id="retroalimentacion-act8" class="retroalimentacion">
+                    <div class="mensaje-correcto" style="display: none;">
+                        ✓ ¡Excelente! Entendiste correctamente la diferencia entre una medicina segura y una droga peligrosa. 🌟
+                    </div>
+                    <div class="mensaje-incorrecto" style="display: none;">
+                        ✗ No es la respuesta correcta. Las medicinas son drogas seguras recomendadas por doctores, mientras que las drogas ilegales son muy peligrosas y dañinas.
+                    </div>
+                    <button class="boton-reintentar" onclick="reintentar('act8')" style="margin-top: 15px;">Intentar nuevamente</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 9: JUEGO EDUCATIVO -->
+        <div class="diapositiva">
+            <div class="actividad-contenedor">
+                <h2 class="titulo-seccion">🎮 Juego: Hábitos saludables vs riesgosos</h2>
+                <p style="font-size: 1.05em; color: #244b5a; margin-bottom: 20px;">
+                    <strong>Instrucciones:</strong> Haz clic en cada hábito. Indica si es saludable (✓) o riesgoso (✗).
+                </p>
+                <div class="clasificacion-item" onclick="clasificarHabito(this, 'sano')">
+                    ⚽ Hacer deporte todos los días
+                </div>
+                <div class="clasificacion-item" onclick="clasificarHabito(this, 'danino')">
+                    🚬 Probar cigarrillos
+                </div>
+                <div class="clasificacion-item" onclick="clasificarHabito(this, 'sano')">
+                    😴 Dormir 8-10 horas cada noche
+                </div>
+                <div class="clasificacion-item" onclick="clasificarHabito(this, 'danino')">
+                    🍺 Beber bebidas alcohólicas
+                </div>
+                <div class="clasificacion-item" onclick="clasificarHabito(this, 'sano')">
+                    🍎 Comer frutas y verduras
+                </div>
+                <div class="clasificacion-item" onclick="clasificarHabito(this, 'danino')">
+                    ⚠️ Consumir drogas ilegales
+                </div>
+                <div id="retroalimentacion-act9" class="retroalimentacion">
+                    <div class="mensaje-correcto" style="display: none;">
+                        ✓ ¡Perfecto! Clasificaste todos los hábitos correctamente. 🌟 Ahora sabes cuáles ayudan a tu salud y cuáles la dañan.
+                    </div>
+                    <button class="boton-reintentar" onclick="reintentar('act9')" style="margin-top: 15px; display: none;">Clasificar nuevamente</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 10: APLICACIÓN PRÁCTICA -->
+        <div class="diapositiva">
+            <div class="diapositiva-contenido">
+                <h2 class="titulo-seccion">💭 Situación para reflexionar</h2>
+                <div class="bloque-contenido">
+                    <p style="font-size: 1.15em; line-height: 1.8; margin-bottom: 20px;">
+                        <strong>Imagina que un compañero te dice:</strong>
+                    </p>
+                    <p style="font-size: 1.05em; background: #f0f8ff; padding: 15px; border-radius: 8px; border-left: 5px solid #db6015;">
+                        "Varias personas en mi casa fuman. Dicen que no es malo si es solo a veces. ¿Por qué debo evitarlo?"
+                    </p>
+                </div>
+                <div style="margin-top: 25px; padding: 20px; background: linear-gradient(135deg, rgba(219, 96, 21, 0.1), rgba(247, 190, 0, 0.1)); border-radius: 10px;">
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #244b5a;">
+                        <strong>La respuesta:</strong> El tabaco es adictivo y dañino incluso en pequeñas cantidades. Afecta los pulmones, el corazón y el desarrollo del cerebro en jóvenes como tú. Es mejor no iniciarse en hábitos dañinos, aunque otras personas lo hagan.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 11: REPASO FINAL -->
+        <div class="diapositiva">
+            <div class="actividad-contenedor">
+                <h2 class="titulo-seccion">📋 Repaso final</h2>
+                <p style="font-size: 1.05em; color: #244b5a; margin-bottom: 20px;">
+                    Responde las siguientes preguntas:
+                </p>
+                <div style="margin-bottom: 25px;">
+                    <p style="font-weight: bold; margin-bottom: 10px;">1. Las drogas son:</p>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'incorrecta', 'rep1')">
+                        Sustancias que solo causan daño
+                    </div>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'correcta', 'rep1')">
+                        Sustancias que cambian cómo funciona el cuerpo o la mente
+                    </div>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'incorrecta', 'rep1')">
+                        Solo drogas ilegales que vende la gente mala
+                    </div>
+                    <div id="retroalimentacion-rep1" class="retroalimentacion">
+                        <div class="mensaje-correcto" style="display: none;">
+                            ✓ ¡Correcto! Las drogas incluyen medicinas, cafeína y sustancias ilegales. 🎯
+                        </div>
+                        <div class="mensaje-incorrecto" style="display: none;">
+                            ✗ No es correcto. Las drogas son sustancias químicas que cambian el cuerpo o la mente.
+                        </div>
+                        <button class="boton-reintentar" onclick="reintentar('rep1')" style="margin-top: 15px;">Intentar nuevamente</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <p style="font-weight: bold; margin-bottom: 10px;">2. La dependencia significa:</p>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'incorrecta', 'rep2')">
+                        No tener dinero para comprar cosas
+                    </div>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'correcta', 'rep2')">
+                        Cuando el cuerpo reclama constantemente una sustancia
+                    </div>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'incorrecta', 'rep2')">
+                        Ser amigo de alguien
+                    </div>
+                    <div id="retroalimentacion-rep2" class="retroalimentacion">
+                        <div class="mensaje-correcto" style="display: none;">
+                            ✓ ¡Excelente! La dependencia es cuando el cuerpo se acostumbra y pide más. 🌟
+                        </div>
+                        <div class="mensaje-incorrecto" style="display: none;">
+                            ✗ No es correcto. La dependencia ocurre cuando el cuerpo reclama una sustancia constantemente.
+                        </div>
+                        <button class="boton-reintentar" onclick="reintentar('rep2')" style="margin-top: 15px;">Intentar nuevamente</button>
+                    </div>
+                </div>
+
+                <div>
+                    <p style="font-weight: bold; margin-bottom: 10px;">3. ¿Cuál es la mejor decisión para tu salud?</p>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'incorrecta', 'rep3')">
+                        Probar todas las drogas para saber cómo se sienten
+                    </div>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'correcta', 'rep3')">
+                        Decir no a las drogas y mantener hábitos saludables
+                    </div>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(this, 'incorrecta', 'rep3')">
+                        Consumir drogas solo cuando otros lo hacen
+                    </div>
+                    <div id="retroalimentacion-rep3" class="retroalimentacion">
+                        <div class="mensaje-correcto" style="display: none;">
+                            ✓ ¡Perfecto! La mejor opción es cuidar tu salud rechazando las drogas. 💚
+                        </div>
+                        <div class="mensaje-incorrecto" style="display: none;">
+                            ✗ No es correcto. Debes proteger tu salud rechazando las drogas.
+                        </div>
+                        <button class="boton-reintentar" onclick="reintentar('rep3')" style="margin-top: 15px;">Intentar nuevamente</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 12: METACOGNICIÓN -->
+        <div class="diapositiva">
+            <div class="diapositiva-contenido">
+                <h2 class="titulo-seccion">🧠 Reflexión personal</h2>
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 1.1em; font-weight: bold; color: #244b5a; margin-bottom: 15px;">
+                        📌 Piensa en lo que aprendiste hoy:
+                    </p>
+                    <div class="espacio-reflexion">
+                        ¿Qué fue lo más importante que aprendiste sobre las drogas?
+                    </div>
+                    <div class="espacio-reflexion">
+                        ¿Qué preguntas te surgieron durante la lección?
+                    </div>
+                    <div class="espacio-reflexion">
+                        ¿Cómo usarás este conocimiento para cuidar tu salud?
+                    </div>
+                </div>
+                <p style="margin-top: 25px; padding: 15px; background: #f0f8ff; border-radius: 8px; text-align: center; font-size: 1.05em; color: #244b5a;">
+                    <strong>💡 Recuerda:</strong> Aprender sobre las drogas te ayuda a tomar decisiones inteligentes y cuidar tu cuerpo.
+                </p>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 13: CIERRE Y RECONOCIMIENTO -->
+        <div class="diapositiva" style="background: linear-gradient(135deg, #f7be00 0%, #db6015 100%);">
+            <div class="mensaje-cierre">
+                <h2 style="font-size: 2.5em; color: #ffffff; margin-bottom: 20px;">¡Lo hiciste excelente!</h2>
+                <p style="color: #ffffff; font-size: 1.2em; margin: 20px 0;">
+                    Completaste toda la lección sobre las drogas y su consumo.
+                </p>
+                <div class="sello-logro">🏆</div>
+                <p style="color: #ffffff; font-size: 1.1em; margin-top: 20px;">
+                    <strong>Ahora eres un experto</strong> en conocer cómo proteger tu salud.<br>
+                    <br>
+                    Recuerda compartir lo que aprendiste con tu familia y amigos. 💚
+                </p>
+            </div>
+        </div>
+
+        <!-- CONTROLES DE NAVEGACIÓN -->
+        <div class="controles-navegacion">
+            <div class="flecha" id="flecha-anterior" onclick="diapositivaAnterior()">⬅️</div>
+            <div class="indicador-diapositiva">
+                <span id="diapositiva-actual">1</span> / <span id="total-diapositivas">13</span>
+            </div>
+            <div class="flecha" id="flecha-siguiente" onclick="diapositivaSiguiente()">➡️</div>
+        </div>
+    </div>
+
+    <script>
+        let diapositivaActual = 0;
+        const diapositivas = document.querySelectorAll('.diapositiva');
+        const totalDiapositivas = diapositivas.length;
+
+        function mostrarDiapositiva(n) {
+            const flechaAnterior = document.getElementById('flecha-anterior');
+            const flechaSiguiente = document.getElementById('flecha-siguiente');
+
+            if (n >= totalDiapositivas) {
+                diapositivaActual = totalDiapositivas - 1;
+            }
+            if (n < 0) {
+                diapositivaActual = 0;
+            }
+
+            diapositivas.forEach(d => d.classList.remove('activa'));
+            diapositivas[diapositivaActual].classList.add('activa');
+
+            document.getElementById('diapositiva-actual').textContent = diapositivaActual + 1;
+
+            // Deshabilitar flechas en los extremos
+            flechaAnterior.classList.toggle('deshabilitada', diapositivaActual === 0);
+            flechaSiguiente.classList.toggle('deshabilitada', diapositivaActual === totalDiapositivas - 1);
+        }
+
+        function diapositivaSiguiente() {
+            if (diapositivaActual < totalDiapositivas - 1) {
+                diapositivaActual++;
+                mostrarDiapositiva(diapositivaActual);
+            }
+        }
+
+        function diapositivaAnterior() {
+            if (diapositivaActual > 0) {
+                diapositivaActual--;
+                mostrarDiapositiva(diapositivaActual);
+            }
+        }
+
+        function verificarRespuesta(elemento, tipo, actividad) {
+            const opcionesHermanas = elemento.parentElement.querySelectorAll('.opcion-respuesta');
+            opcionesHermanas.forEach(o => o.classList.remove('seleccionada'));
+            elemento.classList.add('seleccionada');
+
+            const retroalimentacion = document.getElementById(`retroalimentacion-${actividad}`);
+            if (retroalimentacion) {
+                retroalimentacion.classList.remove('correcta', 'incorrecta');
+                retroalimentacion.classList.add(tipo);
+
+                const mensajeCorrect = retroalimentacion.querySelector('.mensaje-correcto');
+                const mensajeIncorrect = retroalimentacion.querySelector('.mensaje-incorrecto');
+
+                if (tipo === 'correcta') {
+                    if (mensajeCorrect) mensajeCorrect.style.display = 'block';
+                    if (mensajeIncorrect) mensajeIncorrect.style.display = 'none';
+                } else {
+                    if (mensajeCorrect) mensajeCorrect.style.display = 'none';
+                    if (mensajeIncorrect) mensajeIncorrect.style.display = 'block';
+                }
+
+                // Scroll suave hacia la retroalimentación
+                setTimeout(() => {
+                    retroalimentacion.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+        function reintentar(actividad) {
+            const retroalimentacion = document.getElementById(`retroalimentacion-${actividad}`);
+            const opcionesHermanas = retroalimentacion.parentElement.querySelectorAll('.opcion-respuesta');
+            opcionesHermanas.forEach(o => o.classList.remove('seleccionada'));
+            retroalimentacion.classList.remove('correcta', 'incorrecta');
+        }
+
+        function mostrarInfo(elemento, texto) {
+            const infoDiv = document.getElementById('info-explorador');
+            infoDiv.textContent = texto;
+            infoDiv.style.display = 'block';
+
+            // Scroll suave
+            infoDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clasificarHabito(elemento, tipo) {
+            const colorFondo = tipo === 'sano' ? '#00a000' : '#dc143c';
+            const colorTexto = '#ffffff';
+            
+            elemento.style.background = colorFondo;
+            elemento.style.color = colorTexto;
+            elemento.style.fontWeight = 'bold';
+            
+            // Mantener el color después de hacer clic
+            elemento.onclick = null; // Desactivar más clics en este elemento
+            
+            // Verificar si todos están clasificados
+            setTimeout(() => {
+                const items = elemento.parentElement.querySelectorAll('.clasificacion-item');
+                const todosClasificados = Array.from(items).every(item => 
+                    item.style.background !== ''
+                );
+                
+                if (todosClasificados) {
+                    const retroalimentacion = document.getElementById('retroalimentacion-act9');
+                    if (retroalimentacion) {
+                        retroalimentacion.classList.add('correcta');
+                        const mensajeCorrect = retroalimentacion.querySelector('.mensaje-correcto');
+                        const botonReintentar = retroalimentacion.querySelector('.boton-reintentar');
+                        if (mensajeCorrect) mensajeCorrect.style.display = 'block';
+                        if (botonReintentar) botonReintentar.style.display = 'block';
+                        
+                        retroalimentacion.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                }
+            }, 100);
+        }
+
+        // Inicializar
+        document.getElementById('total-diapositivas').textContent = totalDiapositivas;
+        mostrarDiapositiva(0);
+
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') diapositivaAnterior();
+            if (e.key === 'ArrowRight') diapositivaSiguiente();
+        });
+    </script>
+</body>
+</html>
